@@ -15,29 +15,37 @@ public class LoginSteps extends CommonMethods {
     public void user_is_on_the_hrm_login_page() {
         Assert.assertTrue(loginPage.username.isDisplayed());
     }
+
     @When("user enters valid username and valid password")
     public void user_enters_valid_username_and_valid_password() {
         setValue(loginPage.username, ConfigReader.getProperty("username"));
         setValue(loginPage.password, ConfigReader.getProperty("password"));
     }
+
+    @When("user enters ESS username and password")
+    public void user_enters_ess_username_and_password() {
+        setValue(loginPage.username, ConfigReader.getProperty("essUsername"));
+        setValue(loginPage.password, ConfigReader.getProperty("essPassword"));
+    }
+
     @When("user clicks on login button")
     public void user_clicks_on_login_button() {
         click(loginPage.submitButton);
     }
+
     @Then("user is able to login successfully")
     public void user_is_able_to_login_successfully() {
         Assert.assertTrue(dashboardPage.dashboardHeader.isDisplayed());
-        //String actualTitle = dashboardPage.getHeaderTitle();
-        //Assert.assertEquals("Dashboard title mismatch!", "Dashboard", actualTitle);
     }
+
     @When("user enters username {string} and password {string}")
     public void user_enters_username_and_password(String username, String password) {
         setValue(loginPage.username, username);
         setValue(loginPage.password, password);
     }
+
     @Then("system displays error message {string}")
     public void system_displays_error_message(String expectedMessage) {
         getValidationMessage(expectedMessage);
     }
-
 }
