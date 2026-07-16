@@ -26,4 +26,14 @@ public class PageInitializer {
         updateContactDetailPage = new UpdateContactDetailPage();
         updatePersonalDetailPage = new UpdatePersonalDetailPage();
     }
+    public static EmployeePersonalDetailsPage employeePersonalDetailsPage;
+
+    public void initializePageObjects(){
+
+        loginPage = new LoginPage();
+        dashboardPage = new DashboardPage();
+        addEmployeePage = new AddEmployeePage();
+        employeePersonalDetailsPage = new EmployeePersonalDetailsPage();
+
+    }
 }

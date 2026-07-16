@@ -26,6 +26,10 @@ public class AddEmployeePage extends BasePage {
     public WebElement lastName;
 
 
+    @FindBy(xpath = "//*[@id=\"app\"]/div[1]/div[2]/div[2]/div/div/form/div[1]/div[2]/div[1]/div[2]/div/div/div[2]/input")
+    public WebElement employeeId;
+
+
     @FindBy(xpath = "//button[@type='submit']")
     public WebElement saveButton;
 
@@ -34,8 +38,12 @@ public class AddEmployeePage extends BasePage {
     public WebElement personalDetailsHeader;
 
 
+    @FindBy(xpath = "//*[@id=\"app\"]/div[1]/div[2]/div[2]/div/div/form/div[1]/div[2]/div[1]/div[1]/div/div/div[2]/div[3]/span")
+    public WebElement lastNameError;
 
-    public void navigateToAddEmployee(){
+
+
+    public void navigateToAddEmployee() {
 
         click(pimMenu);
         click(addEmployeeLink);
@@ -43,28 +51,61 @@ public class AddEmployeePage extends BasePage {
     }
 
 
-    public void enterEmployeeDetails(String first, String middle, String last){
+
+    public void enterEmployeeDetails(String first, String middle, String last) {
 
         setValue(firstName, first);
-        setValue(middleName, middle);
-        setValue(lastName, last);
+
+        if(!middle.isEmpty()){
+            setValue(middleName, middle);
+        }
+
+        if(!last.isEmpty()){
+            setValue(lastName, last);
+        }
 
     }
 
 
-    public void clickSave(){
+
+    public void clickSave() {
 
         click(saveButton);
 
     }
 
 
-    public boolean employeeAdded(){
+
+    public boolean employeeAdded() {
 
         waitForVisibilityOfElement(personalDetailsHeader);
 
         return personalDetailsHeader.isDisplayed();
 
     }
+
+
+
+    public void leaveEmployeeIdBlank(){
+
+
+    }
+
+
+
+    public void enterEmployeeId(String id){
+
+        setValue(employeeId,id);
+
+    }
+
+
+
+    public boolean isLastNameRequiredDisplayed(){
+
+        return lastNameError.isDisplayed();
+
+    }
+
 
 }
