@@ -19,7 +19,7 @@ import org.junit.runner.RunWith;
                 "rerun:target/failed.txt"
         },
         dryRun = false,
-        tags = "@addcontact"
+        tags = "@addemp"
         //tags = "@addemp",
         //tags = "@adduser",
         //tags = "@addcontact",
